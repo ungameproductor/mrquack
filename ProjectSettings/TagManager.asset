@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags:
+  - Fire
+  - Hand
+  - Inter
+  - Enemy
+  - UI
+  - Egg
+  - EggPanel
+  - Distruttibile
+  - Energy
+  - Head
+  - Duck
+  - DialogueManager
+  - GameManager
+  - GoldFlower
+  - QuestManager
+  - ErikChest
+  - Ice
+  - Life
+  - Floor
+  - Inventory
+  - Nature
+  - LevelPanel
+  - Wind
+  - Ball
+  - Deathzone
+  - FireEnemy
+  - Soundtrack
+  - Thunder
+  - Firefly
+  - Gameover
+  - Zombie
+  - Skeleton
+  - Wave
+  - Effect
+  - Death
+  - Animal
+  - Light
+  - Talpa
+  - MiniGame
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - Player
+  - Water
+  - UI
+  - Ground
+  - PostProcessing
+  - MiniGame
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Player
+    uniqueID: 698965395
+    locked: 0

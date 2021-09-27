@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 772a9c3477d8c0c4382328f71b84f6b6, type: 3}
+  m_Name: FireGlove
+  m_EditorClassIdentifier: 
+  name: Fire Glove
+  image: {fileID: 21300000, guid: ffb463824204baa4d9a513e8bdb1a65d, type: 3}
+  description: A fireball allows you to destroy rocks and enemies.
+  cost: 0
+  effect: 0

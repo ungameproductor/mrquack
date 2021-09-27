@@ -1,0 +1,221 @@
+fileFormatVersion: 2
+guid: 6d100befd0585f9418a2070d9c2fef71
+ModelImporter:
+  serializedVersion: 20101
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Black
+    second: {fileID: 2100000, guid: 0d5fe4d02209600419bb008c275c5a3b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Capelli
+    second: {fileID: 2100000, guid: 886088c899e8c554c9a06d3ada74c3fc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Head
+    second: {fileID: 2100000, guid: 666c0dfb862ef2042a2db6899b9d3ca9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Materiale.001
+    second: {fileID: 2100000, guid: 64edb52b326ce604fb0e132002100ac7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: No Name
+    second: {fileID: 2100000, guid: 1a253594010f5e8418563e31b126fcb2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vestito
+    second: {fileID: 2100000, guid: ffcaf6dc9d3d0a54ea53af2c98b6d393, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: elastico
+    second: {fileID: 2100000, guid: 78f1f565bae7a5044bfb6f35dde29c76, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 3
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton:
+    - name: DuckFemale(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Vestito
+      parentName: DuckFemale(Clone)
+      position: {x: -0, y: 0.9695649, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 0.7000777, y: 0.7000777, z: 0.3144208}
+    - name: Elastico
+      parentName: DuckFemale(Clone)
+      position: {x: -0, y: 3.001022, z: -0.3802236}
+      rotation: {x: -0.60613286, y: 0, z: -0, w: 0.7953634}
+      scale: {x: 0.137582, y: 0.13538572, z: 0.06665631}
+    - name: Capelli
+      parentName: DuckFemale(Clone)
+      position: {x: -0, y: 3.244025, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 0.3, y: 0.3, z: 0.3}
+    - name: Collegamenti.004
+      parentName: DuckFemale(Clone)
+      position: {x: -0, y: 2.4, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 0.1, y: 0.1, z: 0.2}
+    - name: Collegamenti.003
+      parentName: DuckFemale(Clone)
+      position: {x: -0.25, y: 0.8551785, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 0.1, y: 0.1, z: 0.4}
+    - name: Collegamenti.002
+      parentName: DuckFemale(Clone)
+      position: {x: 0.25, y: 0.8551785, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 0.1, y: 0.1, z: 0.4}
+    - name: Collegamenti.001
+      parentName: DuckFemale(Clone)
+      position: {x: 0.541804, y: 2.106826, z: 0}
+      rotation: {x: -0.5, y: -0.5, z: 0.5, w: 0.5}
+      scale: {x: 0.1, y: 0.1, z: 0.4}
+    - name: Collegamenti
+      parentName: DuckFemale(Clone)
+      position: {x: -0.541804, y: 2.106826, z: 0}
+      rotation: {x: -0.5, y: -0.5, z: 0.5, w: 0.5}
+      scale: {x: 0.1, y: 0.1, z: 0.4}
+    - name: Piede SX
+      parentName: DuckFemale(Clone)
+      position: {x: -0.3, y: 0.2691215, z: 0}
+      rotation: {x: 0.000000021855678, y: -0, z: -0, w: 1}
+      scale: {x: 0.1483739, y: 0.25, z: 0.14}
+    - name: Piede DX
+      parentName: DuckFemale(Clone)
+      position: {x: 0.3, y: 0.2691215, z: 0}
+      rotation: {x: 0.000000021855678, y: -0, z: -0, w: 1}
+      scale: {x: 0.1483739, y: 0.25, z: 0.14}
+    - name: Mano SX
+      parentName: DuckFemale(Clone)
+      position: {x: -1, y: 2.123235, z: 0}
+      rotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+      scale: {x: -0.2, y: -0.2, z: -0.15}
+    - name: Mano DX
+      parentName: DuckFemale(Clone)
+      position: {x: 1, y: 2.123235, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 0.2, y: 0.2, z: 0.15}
+    - name: Occhio Sx
+      parentName: DuckFemale(Clone)
+      position: {x: -0.085949, y: 3.052198, z: 0.2535586}
+      rotation: {x: -0.81956774, y: 0, z: -0, w: 0.5729823}
+      scale: {x: 0.05799749, y: 0.05169971, z: 0.09075468}
+    - name: Occhio Dx
+      parentName: DuckFemale(Clone)
+      position: {x: 0.085949, y: 3.052198, z: 0.2535586}
+      rotation: {x: -0.81956774, y: 0, z: -0, w: 0.5729823}
+      scale: {x: 0.05799749, y: 0.05169971, z: 0.09075468}
+    - name: Testa
+      parentName: DuckFemale(Clone)
+      position: {x: -0, y: 2.931992, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 0.3, y: 0.3, z: 0.4}
+    - name: Torso
+      parentName: DuckFemale(Clone)
+      position: {x: -0, y: 1.580366, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 0.4, y: 0.4, z: 0.7}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 1
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
