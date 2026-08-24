@@ -18,7 +18,7 @@ public class Sophie : MonoBehaviour
     [Header("Panel")]
     public GameObject SophieFlowchart, SophieFlowchartNight;
     public GameObject interactPanel;
-    public Flowchart sophieFlow, sophieFlowNight;
+    public Flowchart sophieFlow, sophieFlow2, sophieFlow3;
 
     [Header("Other")]
     public string state;
@@ -137,6 +137,10 @@ public class Sophie : MonoBehaviour
         StopFreezePosition();
         mainCam.GetComponent<Animator>().SetBool("cam4", false);
         mainCam.GetComponent<Animator>().SetBool("cam7", false);
+
+        sophieFlow.SetBooleanVariable("talking", false);
+        sophieFlow2.SetBooleanVariable("talking", false);
+        sophieFlow3.SetBooleanVariable("talking", false);
     }
 
     public void FreezePosition()

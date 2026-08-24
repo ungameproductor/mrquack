@@ -210,8 +210,8 @@ Transform:
   - {fileID: 4292410873011143377}
   - {fileID: 7109097513849326763}
   - {fileID: 3034325493575854481}
-  - {fileID: 6835369521463746370}
   - {fileID: 8846847639749273814}
+  - {fileID: 6835369521463746370}
   - {fileID: 8967846339423699635}
   - {fileID: 2744448673541809561}
   - {fileID: 1669135638794624899}
@@ -351,7 +351,7 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 1, g: 0.9747956, b: 0, a: 1}
-  m_Intensity: 50
+  m_Intensity: 5
   m_Range: 100
   m_SpotAngle: 45
   m_InnerSpotAngle: 2
@@ -464,7 +464,7 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 1, g: 0, b: 0.009498596, a: 1}
-  m_Intensity: 50
+  m_Intensity: 5
   m_Range: 100
   m_SpotAngle: 45
   m_InnerSpotAngle: 1
@@ -577,7 +577,7 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.16827083, g: 1, b: 0, a: 1}
-  m_Intensity: 50
+  m_Intensity: 5
   m_Range: 100
   m_SpotAngle: 45
   m_InnerSpotAngle: 1
@@ -690,8 +690,8 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0, g: 0.011662006, b: 1, a: 1}
-  m_Intensity: 50
-  m_Range: 20
+  m_Intensity: 5
+  m_Range: 100
   m_SpotAngle: 45
   m_InnerSpotAngle: 1
   m_CookieSize: 10
@@ -729,7 +729,7 @@ Light:
     serializedVersion: 2
     m_Bits: 1
   m_RenderingLayerMask: 1
-  m_Lightmapping: 4
+  m_Lightmapping: 2
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 0
@@ -934,6 +934,7 @@ GameObject:
   - component: {fileID: 1661096572101077392}
   - component: {fileID: 2130319025182225477}
   - component: {fileID: 4566047771218218058}
+  - component: {fileID: 1030104793}
   m_Layer: 0
   m_Name: IcosferaRossa
   m_TagString: Enemy
@@ -1032,6 +1033,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   asse: {x: 0, y: -1, z: 0}
   speed: 100
+--- !u!135 &1030104793
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1570054548001796980}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.2
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1881104420287703077
 GameObject:
   m_ObjectHideFlags: 0
@@ -1303,6 +1317,7 @@ GameObject:
   - component: {fileID: 6048569288311663873}
   - component: {fileID: 2726215844591897644}
   - component: {fileID: 2154305398080995102}
+  - component: {fileID: 26567223}
   m_Layer: 0
   m_Name: IcosferaBlu
   m_TagString: Enemy
@@ -1401,6 +1416,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   asse: {x: 0, y: 1, z: 0}
   speed: 100
+--- !u!135 &26567223
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3282256935741360923}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.2
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3416862021289307989
 GameObject:
   m_ObjectHideFlags: 0
@@ -1542,7 +1570,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ef89ed793f48041489199556cb3b5734, type: 2}
+  - {fileID: 2100000, guid: f59ed60b29ac1ec44904980a1ac0f7ca, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1604,11 +1632,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4109770018718581915}
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 6.72, y: 1.71, z: -6.62}
+  m_LocalPosition: {x: 6.763, y: 1.71, z: -6.643}
   m_LocalScale: {x: 0.099999994, y: 0.1, z: 1}
   m_Children: []
   m_Father: {fileID: 1140295719145276940}
-  m_RootOrder: 7
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &4180816918681359441
 MeshFilter:
@@ -1685,7 +1713,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4129609690543898772}
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.70710677}
-  m_LocalPosition: {x: -4.5899506, y: -13.288715, z: -4.1940613}
+  m_LocalPosition: {x: -4.5899506, y: -13.4, z: -4.1940613}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 601685297523326469}
@@ -1708,8 +1736,8 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4129609690543898772}
   m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_MotionVectors: 1
   m_LightProbeUsage: 1
@@ -1929,7 +1957,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4744871949637472177}
   m_LocalRotation: {x: 0.5, y: -0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: -14.589951, y: -13.288715, z: 5.8059387}
+  m_LocalPosition: {x: -14.589951, y: -13.4, z: 5.8059387}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 601685298960913303}
@@ -1952,8 +1980,8 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4744871949637472177}
   m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_MotionVectors: 1
   m_LightProbeUsage: 1
@@ -1998,6 +2026,7 @@ GameObject:
   - component: {fileID: 7758610803921932856}
   - component: {fileID: 5425994542184179768}
   - component: {fileID: 503401028328311275}
+  - component: {fileID: 635079039}
   m_Layer: 0
   m_Name: IcosferaVerde
   m_TagString: Enemy
@@ -2096,6 +2125,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   asse: {x: 1, y: 0, z: 0}
   speed: 100
+--- !u!135 &635079039
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4833660779813449479}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.2
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5078567536868966748
 GameObject:
   m_ObjectHideFlags: 0
@@ -2122,7 +2164,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5078567536868966748}
   m_LocalRotation: {x: 0.5, y: -0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: 5.4100494, y: -13.288715, z: 5.8059387}
+  m_LocalPosition: {x: 5.4100494, y: -13.4, z: 5.8059387}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 601685297248921256}
@@ -2145,8 +2187,8 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5078567536868966748}
   m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_MotionVectors: 1
   m_LightProbeUsage: 1
@@ -2210,7 +2252,7 @@ Transform:
   - {fileID: 2624227689510345102}
   - {fileID: 5516927807524582308}
   m_Father: {fileID: 1140295719145276940}
-  m_RootOrder: 6
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6690676450988830187
 GameObject:
@@ -2719,6 +2761,7 @@ GameObject:
   - component: {fileID: 3794244076845609379}
   - component: {fileID: 7094459274000243366}
   - component: {fileID: 403525158871510590}
+  - component: {fileID: 1320291040}
   m_Layer: 0
   m_Name: IcosferaGialla
   m_TagString: Enemy
@@ -2817,6 +2860,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   asse: {x: -1, y: 0, z: 0}
   speed: 100
+--- !u!135 &1320291040
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7650780722413608341}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.2
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &9113669329223431703
 GameObject:
   m_ObjectHideFlags: 0
@@ -2843,7 +2899,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9113669329223431703}
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.70710677}
-  m_LocalPosition: {x: -4.5899506, y: -13.288715, z: 15.805939}
+  m_LocalPosition: {x: -4.5899506, y: -13.4, z: 15.805939}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 601685299218444524}
@@ -2866,8 +2922,8 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9113669329223431703}
   m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_MotionVectors: 1
   m_LightProbeUsage: 1

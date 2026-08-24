@@ -16,6 +16,7 @@ public class MiniGame : MonoBehaviour
     public bool startGame;
     public bool moleUp;
     public bool countdownBool;
+   // public bool newPower;
     public float countdownTime;
     private float timeToNextMole;
     public string state;
@@ -25,6 +26,7 @@ public class MiniGame : MonoBehaviour
     public GameObject billy;
     public GameObject playerPanel;
     public GameObject pressPlayPanel;
+    public GameObject darkpanelInfoPanel;
     public GameObject gamePanel;
     public GameObject pointsUI;
     public GameObject addPointsUI;
@@ -53,6 +55,7 @@ public class MiniGame : MonoBehaviour
     private Animator camAnim;
     private AudioSource audioSource;
     private GameObject soundtrack;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -64,29 +67,14 @@ public class MiniGame : MonoBehaviour
         camAnim = mainCam.GetComponent<Animator>();
         moles = GameObject.FindGameObjectsWithTag("Talpa");
         pss = GetComponentsInChildren<ParticleSystem>();
-        PS();
-
-        addPointsUI.SetActive(false);
-        pointsUI.SetActive(false);
-        winnerScreen.SetActive(false);
-
-        state = "stop";
-        point = 0;
-        addPoint = 0;
-        valueMole = 0;
-        startGame = false;
-        moleUp = false;
-        countdownBool = false;
-        disableMole = false;
-        hazard = null;
-
-        soundtrack = GameObject.FindGameObjectWithTag("Soundtrack");
-        AudioSource audio = soundtrack.GetComponent<AudioSource>();
-        audio.clip = soundtrackGame;
-        audio.Play();
-
-        playerInput.enabled = false;
         Cam = GameObject.Find("Main Camera").GetComponent<Camera>();
+        startGame = false;
+        if(PlayerPrefs.GetInt("darkpower") != 1)
+            PlayerPrefs.SetInt("darkpower", 0);
+
+        RestartGame();
+      //  newPower = false; // DA CANCELLARE
+        MusicOn();
     }
 
     // Update is called once per frame
@@ -94,7 +82,8 @@ public class MiniGame : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.Space) && !startGame && state == "stop")
         {
-            InfoText("Start Game");
+            MusicOn();
+
             StartCoroutine(WaitToStart());
             pressPlayPanel.SetActive(false);
         }
@@ -163,6 +152,8 @@ public class MiniGame : MonoBehaviour
     {
         point += addPoint;
         Animator animPoint = addPointsUI.GetComponent<Animator>();
+        Text text = addPointsUI.GetComponent<Text>();
+        text.text = "+" + addPoint.ToString();
         animPoint.SetTrigger("add");
     }
     IEnumerator MolesUp()
@@ -199,17 +190,27 @@ public class MiniGame : MonoBehaviour
         yield return new WaitForSeconds(3);
         if (point > 0 && point < 100)
         {
-            playerInput.AddEnergy(point);
+            playerInput.WinSound();
+            gameManager.energy += point;
 
         }
         else if(point >= 100)
         {
-            playerInput.AddEnergy(point);
+            playerInput.WinSound();
+            gameManager.energy += point;
 
+            if (PlayerPrefs.GetInt("darkpower") != 1)
+            {
+                //Aggiungere Nuovo potere allo Shop
+                darkpanelInfoPanel.SetActive(true);
+
+                PlayerPrefs.SetInt("darkpower", 1);
+               // newPower = true;
+            }
         }
         else
         {
-
+            playerInput.TiredSound();
         }
         winnerScreen.SetActive(true);
         winnerScreen.GetComponent<Animator>().SetBool("close", false);
@@ -222,32 +223,33 @@ public class MiniGame : MonoBehaviour
         yield return new WaitForSeconds(2f);
         winnerScreen.SetActive(false);
         PS();
-        billyScript = billy.GetComponent<Duck1>();
-        billyScript.EndTalking();
         yield return new WaitForSeconds(1f);
-        PlayerPrefs.SetInt("Energy", PlayerPrefs.GetInt("Energy") + point);
+       // PlayerPrefs.SetInt("Energy", PlayerPrefs.GetInt("Energy") + point);
         AudioSource audio = soundtrack.GetComponent<AudioSource>();
         audio.clip = farmSoundtrackGame;
         audio.Play();
         playerPanel.SetActive(true);
         gamePanel.SetActive(false);
+        RestartGame();
         state = "stop";
+        billyScript = billy.GetComponent<Duck1>();
+        billyScript.EndTalking();
     }
     private void CheckMoleVariable()
     {
-        if (countdownTime >= 50)
+        if (countdownTime >= 80)
         {
             valueMole = 1;
             speedMole = 2;
-            timeToNextMole = 2;
-        }
-        else if (countdownTime >= 40)
-        {
-            valueMole = 2;
-            speedMole = 2;
             timeToNextMole = 1.5f;
         }
-        else if (countdownTime >= 30)
+        else if (countdownTime >= 60)
+        {
+            valueMole = 2;
+            speedMole = 1.5f;
+            timeToNextMole = 1f;
+        }
+        else if (countdownTime >= 40)
         {
             valueMole = 3;
             speedMole = 1;
@@ -257,13 +259,13 @@ public class MiniGame : MonoBehaviour
         {
             valueMole = 4;
             speedMole = 1;
-            timeToNextMole = 0.5f;
+            timeToNextMole = 0.7f;
         }
         else
         {
-            timeToNextMole = 0.2f;
-            speedMole = 0.5f;
             valueMole = 5;
+            speedMole = 0.7f;
+            timeToNextMole = 0.65f;
         }
     }
     public void Timer()
@@ -295,6 +297,7 @@ public class MiniGame : MonoBehaviour
     }
     IEnumerator WaitToStart()
     {
+        InfoText("Start Game");
         audioSource.PlayOneShot(StartSound, 1f);
         yield return new WaitForSeconds(0.5f);
         state = "start";
@@ -311,5 +314,38 @@ public class MiniGame : MonoBehaviour
             else
                 ps.Play();
         }
+    }
+
+    public void RestartGame()
+    {
+        addPointsUI.SetActive(true);
+        pointsUI.SetActive(false);
+        winnerScreen.SetActive(false);
+        pressPlayPanel.SetActive(true);
+        darkpanelInfoPanel.SetActive(false);
+
+        countdownUI.text = "TIME!";
+
+        state = "stop";
+        point = 0;
+        addPoint = 0;
+        valueMole = 0;
+        countdownTime = 100;
+
+        startGame = false;
+        moleUp = false;
+        countdownBool = false;
+        disableMole = false;
+       // newPower = false;
+        hazard = null;
+
+        playerInput.enabled = false;
+    }
+    private void MusicOn()
+    {
+        soundtrack = GameObject.FindGameObjectWithTag("Soundtrack");
+        AudioSource audio = soundtrack.GetComponent<AudioSource>();
+        audio.clip = soundtrackGame;
+        audio.Play();
     }
 }

@@ -32,7 +32,7 @@ public class BounceContactScript : MonoBehaviour
         {
             Vector3 direction = new Vector3(hit.moveDirection.x, 1f, hit.moveDirection.z);
 
-            body.velocity = direction * pushStrength;
+            body.linearVelocity = direction * pushStrength;
             body.gameObject.TryGetComponent<AudioSource>(out AudioSource audioSource);
             if(audioSource != null)
                 audioSource.PlayOneShot(sound, 1f);

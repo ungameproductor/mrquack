@@ -52,38 +52,31 @@ ModelImporter:
       loopBlendPositionY: 1
       loopBlendPositionXZ: 0
       keepOriginalOrientation: 0
-      keepOriginalPositionY: 0
-      keepOriginalPositionXZ: 0
-      heightFromFeet: 1
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 1
+      heightFromFeet: 0
       mirror: 0
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
       curves: []
       events:
-      - time: 0.39057577
-        functionName: CreateDust
-        data: 
-        objectReferenceParameter: {fileID: 6379056324758291366, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
-        floatParameter: 0
-        intParameter: 0
-        messageOptions: 0
       - time: 0.42455634
         functionName: FootSound
         data: 
-        objectReferenceParameter: {fileID: 6379056324758291366, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+        objectReferenceParameter: {fileID: 5267617388183145003, guid: 85309c16f853bbf4dba91ad0eb8a0a1a, type: 3}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.6418073
+        functionName: CreateDust
+        data: 
+        objectReferenceParameter: {fileID: 5267617388183145003, guid: 85309c16f853bbf4dba91ad0eb8a0a1a, type: 3}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
       - time: 0.79685014
         functionName: FootSound
         data: 
-        objectReferenceParameter: {fileID: 6379056324758291366, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
-        floatParameter: 0
-        intParameter: 0
-        messageOptions: 0
-      - time: 0.84053946
-        functionName: CreateDust
-        data: 
-        objectReferenceParameter: {fileID: 6379056324758291366, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+        objectReferenceParameter: {fileID: 5267617388183145003, guid: 85309c16f853bbf4dba91ad0eb8a0a1a, type: 3}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0

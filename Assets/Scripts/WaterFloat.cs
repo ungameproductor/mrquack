@@ -63,7 +63,7 @@ public class WaterFloat : MonoBehaviour
         var gravity = Physics.gravity;
         if(waterLine > Center.y)
         {
-            rigidbody.drag = WaterDrag;
+            rigidbody.linearDamping = WaterDrag;
             //attach to water surface
             if (AttachToSurface)
             {
@@ -78,7 +78,7 @@ public class WaterFloat : MonoBehaviour
         }
         else
         {
-            rigidbody.drag = AirDrag;
+            rigidbody.linearDamping = AirDrag;
             gravity = Physics.gravity * multiplierGravity;
         }
 

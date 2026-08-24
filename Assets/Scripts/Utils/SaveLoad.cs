@@ -21,7 +21,7 @@ public class SaveLoad : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-        if(other.gameObject.tag== "Player")
+        if(other.gameObject.CompareTag("Player"))
         {
             savePanel.SetActive(true);
             CursorOn();
@@ -29,7 +29,7 @@ public class SaveLoad : MonoBehaviour
     }
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.tag == "Player")
+        if (other.gameObject.CompareTag("Player"))
         {
             savePanel.GetComponent<Animator>().SetTrigger("close");
             StartCoroutine(DisactivePanel());

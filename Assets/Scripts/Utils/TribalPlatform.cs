@@ -43,7 +43,7 @@ public class TribalPlatform : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.gameObject.tag == "Player" && interact == false)
+        if(other.gameObject.CompareTag("Player") && interact == false)
         {
             interact = true;
             audioSource.PlayOneShot(effect, 1f);
@@ -52,7 +52,7 @@ public class TribalPlatform : MonoBehaviour
     }
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.tag == "Player")
+        if (other.gameObject.CompareTag("Player"))
         {
             interact = false;
         }

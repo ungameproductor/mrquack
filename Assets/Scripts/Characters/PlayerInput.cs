@@ -8,6 +8,7 @@ public class PlayerInput : MonoBehaviour
     private Animator anim;
     private AudioSource audioSource;
     private CharacterController controller;
+
     public Transform cam;
     public ParticleSystem dust;
     public ParticleSystem wind;
@@ -28,6 +29,7 @@ public class PlayerInput : MonoBehaviour
     public Texture icemanaBar;
     public Texture windmanaBar;
     public Texture thundermanaBar;
+    public Texture darkmanaBar;
 
     [Header("Coordinate")]
     public float horizontal;
@@ -58,6 +60,7 @@ public class PlayerInput : MonoBehaviour
     public AudioClip mmmSound;
     public AudioClip winSound;
     public AudioClip hurtSound;
+    public AudioClip flashSound;
 
     [Header("Boolean")]
     public bool movement;
@@ -67,7 +70,6 @@ public class PlayerInput : MonoBehaviour
     public bool _throw;
     public bool _pickup;
     public bool _magic;
-    public bool isJumping;
 
     [Header("Quest")]
     public bool flowerDone;
@@ -100,9 +102,15 @@ public class PlayerInput : MonoBehaviour
     public int ammo;
     public int inventory;
     public int egg;
-    public float jumpSpeed;
-    public float gravity;
     private float barMaskHeight;
+
+    private bool isGrounded;
+    public Transform groundCheck;
+    public LayerMask groundMask;
+    public float groundDistance = 0.1f;
+    public float gravity = -9.8f;
+    public float jumphHeight;
+    Vector3 velocity;
 
     GameManager gameManager;
     // Start is called before the first frame update
@@ -127,7 +135,7 @@ public class PlayerInput : MonoBehaviour
     }
     private void LateUpdate()
     {
-        ammoText.text = "Inventory: " + ammo.ToString() + "/" + inventory.ToString();
+        ammoText.text = "Items:  " + ammo.ToString() + "/" + inventory.ToString();
 
         ControlInventory();
         ControlQuest();
@@ -151,35 +159,32 @@ public class PlayerInput : MonoBehaviour
     }
     public void Update()
     {
-        if(movement == true)
+        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+        if (movement == true)
         {
-            if (anim.GetBool("onGround") == true)
+            if (isGrounded && velocity.y < 0)
             {
-                //------------JUMP
-                horizontal = Input.GetAxisRaw("Horizontal");
-                vertical = Input.GetAxisRaw("Vertical");
-                direction = new Vector3(horizontal, direction.y, vertical);
-                direction = transform.TransformDirection(direction);
-                //direction *= speed;
+                velocity.y = -2f;
+                anim.SetBool("onGround", true);
+            }
+            if (isGrounded)
+            {
                 if (_jump == true)
                 {
-                    if (Input.GetButton("Jump"))
+                    if (Input.GetButtonDown("Jump") && isGrounded)
                     {
-                        if (isJumping == false)
-                        {
-                            anim.SetTrigger("jump");
-                            StartCoroutine(JumpingTime());
-                        }
-                        direction.y = jumpSpeed;
+                        velocity.y = Mathf.Sqrt(jumphHeight * -2f * gravity); 
+                        anim.SetTrigger("jump");
                     }
                 }
-                controller.Move(direction * Time.deltaTime);
             }
             else
             {
-                direction.y -= gravity * Time.deltaTime;
-                controller.Move(direction * Time.deltaTime);
+                anim.SetBool("onGround", false);
             }
+
+            velocity.y += gravity * 2f * Time.deltaTime;
+            controller.Move(velocity * Time.deltaTime);
         }
     }
 
@@ -194,9 +199,9 @@ public class PlayerInput : MonoBehaviour
 
     void Movement()
     {
-        if (controller.isGrounded)
+        if (isGrounded)
         {
-            direction.y = 0f;
+            direction.y = -2f;
             anim.SetBool("onGround", true);
         }
         else
@@ -207,11 +212,11 @@ public class PlayerInput : MonoBehaviour
             }
         }
 
-        if (Input.GetKey(KeyCode.A) | Input.GetKey(KeyCode.W) | Input.GetKey(KeyCode.S) | Input.GetKey(KeyCode.D))
+        if (Input.GetKey(KeyCode.A) | Input.GetKey(KeyCode.W) | Input.GetKey(KeyCode.S) | Input.GetKey(KeyCode.D) && isGrounded)
         {
-            horizontal = Input.GetAxisRaw("Horizontal");
-            vertical = Input.GetAxisRaw("Vertical");
-            direction = new Vector3(horizontal, direction.y, vertical).normalized;
+                float x = Input.GetAxisRaw("Horizontal");
+                float z = Input.GetAxisRaw("Vertical");
+                direction = new Vector3(x, 0f, z).normalized;
                 if (direction.magnitude >= 0.0001f)
                 {
                     timeToIdle = 0;
@@ -229,44 +234,44 @@ public class PlayerInput : MonoBehaviour
 
                     speed = Mathf.Clamp(speed, 0, 2);
                 }
-            else
-            {
-                speed += acceleration;
+                else
+                {
+                    speed += acceleration;
 
-                anim.SetFloat("speed", speed);
+                    anim.SetFloat("speed", speed);
 
-                float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + cam.eulerAngles.y;
-                float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, turnSmoothTime);
-                transform.rotation = Quaternion.Euler(0f, angle, 0f);
+                    float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + cam.eulerAngles.y;
+                    float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, turnSmoothTime);
+                    transform.rotation = Quaternion.Euler(0f, angle, 0f);
 
-                Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
-                controller.Move(moveDir.normalized * speed * Time.deltaTime);
+                    Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
+                    controller.Move(moveDir.normalized * speed * Time.deltaTime);
 
-                speed = Mathf.Clamp(speed, 0, 2);
-            }
+                    speed = Mathf.Clamp(speed, 0, 2);
+                }
         }
         else
         {
-            anim.SetBool("run", false);
-            if (speed > 0.01)
-            {
-                speed -= acceleration * 3;
-            }
-            anim.SetFloat("speed", speed);
+                anim.SetBool("run", false);
+                if (speed > 0.01)
+                {
+                    speed -= acceleration * 3;
+                }
+                anim.SetFloat("speed", speed);
 
-            timeToIdle += Time.deltaTime;
+                timeToIdle += Time.deltaTime;
 
-            //preparare le animazioni quando si è troppo tempi fermi
-            if (timeToIdle >= 10)
-            {
-                LookAround();
-            }
-            if (timeToIdle >= 20)
-            {
-                Idle();
-                timeToIdle = 0;
-            }
-            speed = Mathf.Clamp(speed, 0, 2);
+                //preparare le animazioni quando si è troppo tempi fermi
+                if (timeToIdle >= 10)
+                {
+                    LookAround();
+                }
+                if (timeToIdle >= 20)
+                {
+                    Idle();
+                    timeToIdle = 0;
+                }
+                speed = Mathf.Clamp(speed, 0, 2);
         }
     }
     
@@ -351,6 +356,14 @@ public class PlayerInput : MonoBehaviour
             if(Input.GetKeyUp(KeyCode.G) && _magic == true)
             {
                 anim.SetBool("magic", false);
+                if (PlayerPrefs.GetInt("Power") == 3)
+                {
+                    transform.Translate(Vector3.forward * 15f);
+                    audioSource.PlayOneShot(flashSound, 1f);
+                    CastMagic cast = GetComponent<CastMagic>();
+                    cast.FlashAttack();
+                    anim.SetBool("prepare", false);
+                }
                 rb.constraints = RigidbodyConstraints.None;
                 StopMagic();
                 _magic = false;
@@ -412,25 +425,13 @@ public class PlayerInput : MonoBehaviour
         {
             anim.SetBool("pick", false);
         }
-
     }
 
     public void Idle()
     {
         anim.SetTrigger("idle");
     }
-    public void Jump()
-    {
-        if (direction.y > 0)
-        {
-            direction.y += Mathf.Sqrt(jumpSpeed * -3.0f * gravity);
-            direction.y += gravity * Time.deltaTime;
-        }
-        else
-            direction.y = 0;
 
-        controller.Move(direction * Time.deltaTime);
-    }
     void LookAround()
     {
         anim.SetTrigger("lookAround");
@@ -511,7 +512,15 @@ public class PlayerInput : MonoBehaviour
     }
     public void MagicOn()
     {
-        anim.SetBool("magic", true);
+        if (PlayerPrefs.GetInt("Power") == 3)
+        {
+            anim.SetBool("prepare", true);
+            CastMagic cast = GetComponent<CastMagic>();
+            cast.Cast2();
+            cast.Fire2();
+        }
+        else
+            anim.SetBool("magic", true);
         rb.constraints = RigidbodyConstraints.FreezeAll;
         _magic = true;
     }
@@ -623,14 +632,7 @@ public class PlayerInput : MonoBehaviour
         yield return new WaitForSeconds(3);
         eggPanel.GetComponent<Animator>().SetBool("active", false);
     }
-    IEnumerator JumpingTime()
-    {
-        isJumping = true;
-        yield return new WaitForSeconds(timeToJump);
-        anim.SetBool("onGround", false);
-        yield return new WaitForSeconds(timeToJump);
-        isJumping = false;
-    }
+
     //--------- Dialogue Animation ------
     public void Talking()
     {
@@ -724,6 +726,15 @@ public class PlayerInput : MonoBehaviour
                 parMat3.material = thunderParticle;
                 grad.SetKeys(new GradientColorKey[] { new GradientColorKey(Color.yellow, 0.0f), new GradientColorKey(Color.black, 0.5f), new GradientColorKey(Color.yellow, 1.0f) }, new GradientAlphaKey[] { new GradientAlphaKey(1.0f, 0.0f), new GradientAlphaKey(0.0f, 1.0f) });
                 break;
+            case 4:
+                RawImage image5 = manaBar.GetComponent<RawImage>();
+                image5.texture = darkmanaBar;
+                skinned.material.SetColor("_Color", Color.magenta);
+                generalMagicSound = flameSound;
+                Renderer parMat4 = particle.GetComponent<Renderer>();
+                parMat4.material = windParticle;
+                grad.SetKeys(new GradientColorKey[] { new GradientColorKey(Color.magenta, 0.0f), new GradientColorKey(Color.blue, 0.5f), new GradientColorKey(Color.magenta, 1.0f) }, new GradientAlphaKey[] { new GradientAlphaKey(1.0f, 0.0f), new GradientAlphaKey(0.0f, 1.0f) });
+                break;
         }
         col.color = grad;
     }
@@ -812,7 +823,7 @@ public class PlayerInput : MonoBehaviour
             transform.rotation = Quaternion.Euler(0f, angle, 0f);
 
             Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
-            controller.Move(moveDir.normalized * 2 * Time.deltaTime);
+            controller.Move(moveDir.normalized * 8 * Time.deltaTime);
 
             speed = Mathf.Clamp(speed, 0, 2); 
         }

@@ -28,14 +28,14 @@ public class ImpactEffect : MonoBehaviour
             if (rb)
             {
                 Vector3 force = collisionEvents[i].velocity * 2;
-                if (other.gameObject.tag == "Player")
+                if (other.gameObject.CompareTag("Player"))
                 {
                     Instantiate(effect, pos, Quaternion.identity);
                     rb.AddForce(force);
                     Destroy(gameObject);
                 }
             }
-            if (other.gameObject.tag == "Floor")
+            if (other.gameObject.CompareTag("Floor"))
             {
                 Instantiate(effect, pos, Quaternion.identity);
                 Destroy(gameObject);

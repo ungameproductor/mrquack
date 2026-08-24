@@ -68,7 +68,7 @@ MonoBehaviour:
     value: 0.25
   color:
     overrideState: 1
-    value: {r: 0.11503203, g: 0.26523885, b: 0.5188679, a: 1}
+    value: {r: 0.5896226, g: 0.68778086, b: 1, a: 1}
   ambientOnly:
     overrideState: 0
     value: 0

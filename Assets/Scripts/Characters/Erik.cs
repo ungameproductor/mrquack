@@ -15,7 +15,7 @@ public class Erik : MonoBehaviour
     [Header("Panel")]
     public GameObject ErikFlowchart, ErikFlowchartNight;
     public GameObject interactPanel;
-    public Flowchart erikFlow,erikflowNight;
+    public Flowchart erikFlow, erikFlow2, erikFlow3;
     public GameObject shopPanel;
 
     [Header("Other")]
@@ -114,6 +114,10 @@ public class Erik : MonoBehaviour
         ErikFlowchartNight.SetActive(false);
         StopFreezePosition();
         mainCam.GetComponent<Animator>().SetBool("cam5", false);
+
+        erikFlow.SetBooleanVariable("talking", false);
+        erikFlow2.SetBooleanVariable("talking", false);
+        erikFlow3.SetBooleanVariable("talking", false);
     }
     public void FreezePosition()
     {

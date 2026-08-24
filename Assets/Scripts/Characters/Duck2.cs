@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using Fungus;
 
 public class Duck2 : MonoBehaviour
 {
@@ -17,6 +18,7 @@ public class Duck2 : MonoBehaviour
     public GameObject interactPanel;
     public GameObject levelPanel;
 
+    public Flowchart danFlowDay, danFlowNight,danFlowFinal;
     [Header("Other")]
     public AudioClip sound;
     public bool talking;
@@ -37,6 +39,8 @@ public class Duck2 : MonoBehaviour
         DanFlowchartNight.SetActive(false);
         interact = false;
         SitAnim();
+        danFlowDay.SetBooleanVariable("talking", false);
+        danFlowNight.SetBooleanVariable("talking", false);
     }
 
     // Update is called once per frame
@@ -108,6 +112,10 @@ public class Duck2 : MonoBehaviour
         DanFlowchartNight.SetActive(false);
         StopFreezePosition();
         mainCam.GetComponent<Animator>().SetBool("cam3", false);
+
+        danFlowDay.SetBooleanVariable("talking", false);
+        danFlowNight.SetBooleanVariable("talking", false);
+        danFlowFinal.SetBooleanVariable("talking", false);
     }
 
     public void FreezePosition()

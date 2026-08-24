@@ -12,7 +12,7 @@ public class Checkpoint : MonoBehaviour
     PlayerInput playerInput;
     public AudioClip gameoverSound;
     public AudioClip quackSound;
-    public GameObject effectAfterDeath, effectAfterDeath2;
+    public GameObject effectAfterDeath, effectAfterDeath2, effectAfterDeath3;
 
     [Header("Boolean")]
     public bool tele;
@@ -73,7 +73,17 @@ public class Checkpoint : MonoBehaviour
             StartCoroutine(FadeAndGoback2());
         }
     }
-
+    public void DamagePlayer3()
+    {
+        if (PlayerPrefs.GetInt("Life") > 1)
+        {
+            StartCoroutine(FadeAndReturn3());
+        }
+        else
+        {
+            StartCoroutine(FadeAndGoback3());
+        }
+    }
     IEnumerator FadeAndReturn()
     {
         GameObject target = GameObject.FindGameObjectWithTag("Head");
@@ -98,6 +108,24 @@ public class Checkpoint : MonoBehaviour
         Animator anim = player.GetComponent<Animator>();
         anim.SetTrigger("death");
         Instantiate(effectAfterDeath2, target.transform.TransformPoint(Vector3.zero), Quaternion.identity);
+        this.GetComponent<BoxCollider>().enabled = false;
+        yield return new WaitForSeconds(1f);
+        FadeIn();
+        yield return new WaitForSeconds(1.5f);
+        playerInput.LoseLife(1);
+        tele = true;
+        soundtrack.GetComponent<AudioSource>().PlayOneShot(quackSound, 0.8f);
+        yield return new WaitForSeconds(2f);
+        tele = false;
+        this.GetComponent<BoxCollider>().enabled = true;
+        FadeOut();
+    }
+    IEnumerator FadeAndReturn3()
+    {
+        GameObject target = GameObject.FindGameObjectWithTag("Head");
+        Animator anim = player.GetComponent<Animator>();
+        anim.SetTrigger("death");
+        Instantiate(effectAfterDeath3, target.transform.TransformPoint(Vector3.zero), Quaternion.identity);
         this.GetComponent<BoxCollider>().enabled = false;
         yield return new WaitForSeconds(1f);
         FadeIn();
@@ -147,6 +175,22 @@ public class Checkpoint : MonoBehaviour
         Animator anim = player.GetComponent<Animator>();
         anim.SetTrigger("die");
         Instantiate(effectAfterDeath2, player.transform.TransformPoint(Vector3.zero), Quaternion.identity);
+        this.GetComponent<BoxCollider>().enabled = false;
+        yield return new WaitForSeconds(1f);
+        FadeIn();
+        playerInput.LoseLife(1);
+        soundtrack.GetComponent<AudioSource>().PlayOneShot(gameoverSound, 0.8f);
+        yield return new WaitForSeconds(3f);
+        gameManager.CursorOn();
+        gameoverPanel.SetActive(true);
+        gameManager.StopTime();
+        this.GetComponent<BoxCollider>().enabled = true;
+    }
+    IEnumerator FadeAndGoback3()
+    {
+        Animator anim = player.GetComponent<Animator>();
+        anim.SetTrigger("die");
+        Instantiate(effectAfterDeath3, player.transform.TransformPoint(Vector3.zero), Quaternion.identity);
         this.GetComponent<BoxCollider>().enabled = false;
         yield return new WaitForSeconds(1f);
         FadeIn();

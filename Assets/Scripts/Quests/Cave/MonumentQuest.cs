@@ -82,16 +82,16 @@ public class MonumentQuest : MonoBehaviour
         firefly = GameObject.FindGameObjectWithTag("Firefly");
         if (firefly != null)
         {
-            if (other.gameObject.tag == "Player" && fly == 0 && interact == false)
+            if (other.gameObject.CompareTag("Player") && fly == 0 && interact == false)
             {
                 StartCoroutine(SceneLeft());
             }
-            else if (other.gameObject.tag == "Player" && fly == 2 && interact == false)
+            else if (other.gameObject.CompareTag("Player") && fly == 2 && interact == false)
             {
                 StartCoroutine(SceneRight());
             }
         }
-        else if(other.gameObject.tag == "Player" && fly != 4 && interact == false)
+        else if(other.gameObject.CompareTag("Player") && fly != 4 && interact == false)
         {
             interact = true;
             StartCoroutine(Info());
@@ -99,7 +99,7 @@ public class MonumentQuest : MonoBehaviour
     }
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.tag == "Player")
+        if (other.gameObject.CompareTag("Player"))
         {
             interact = false;
         }

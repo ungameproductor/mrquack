@@ -17,14 +17,9 @@ public class FloatingObject : MonoBehaviour
         mate = mesh.material;
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
     private void OnTriggerEnter(Collider other)
     {
-        if(other.gameObject.tag == "Player")
+        if(other.gameObject.CompareTag("Player"))
         {
             mate.SetFloat("_Speed", speed);
             RandomClip();
@@ -33,7 +28,7 @@ public class FloatingObject : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.tag == "Player")
+        if (other.gameObject.CompareTag("Player"))
         {
             mate.SetFloat("_Speed",0);
         }

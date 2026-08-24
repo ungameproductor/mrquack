@@ -42,8 +42,7 @@ public class QuestManager : MonoBehaviour
 
     [Header("Day&Night")]
     public string state;
-    public string giornonotte; // DA CANCELLARE
-    public GameObject dialogueDay, dialogueNight;
+    public GameObject dialogueDay, dialogueNight, finalDialogue;
     public GameObject NPCday, NPCnight;
     private GameObject[] lights;
     private GameObject[] psAnimals;
@@ -53,36 +52,28 @@ public class QuestManager : MonoBehaviour
     public Color ambientColorDay, ambientColorNight;
     public GameObject closedInsegna;
 
-    private void Awake()
-    {
-        RandomTime();
-    }
+    private GameManager gameManager;
+
     // Start is called before the first frame update
     void Start()
     {
+        gameManager = GameObject.FindGameObjectWithTag("GameManager").GetComponent<GameManager>();
+        if (PlayerPrefs.GetInt("Eggs") < 100 | PlayerPrefs.GetInt("finalcutscene") == 1)
+        {
+            RandomTime();
+        }
+        else if (PlayerPrefs.GetInt("finalcutscene") != 1)
+        {
+            Finale();
+        }
         ControlQuestPref();
-
-        if (PlayerPrefs.GetInt("inventory") > 1)
-        {
-            bag.SetActive(false);
-        }
-        else
-        {
-            bag.SetActive(true);
-        }
-        if(state == "day")
-        {
-            Day();
-        }
-        else if (state == "night")
-        {
-            Night();
-        }
     }
 
     // Update is called once per frame
-    void Update()
+    void LateUpdate()
     {
+        if(PlayerPrefs.GetInt("Eggs") < 100)
+        {
             if (sophieQuest)
                 SophieQuestAccepted();
             else if (PlayerPrefs.GetInt("goldflower") == 3)
@@ -121,7 +112,8 @@ public class QuestManager : MonoBehaviour
                 erikDone = true;
                 ErikQuestAccepted();
                 erikChest.SetActive(true);
-            }    
+            }
+        }
     }
     public void ControlQuestPref()
     {
@@ -144,6 +136,15 @@ public class QuestManager : MonoBehaviour
         {
             if (PlayerPrefs.GetInt("goldflower") != 3 && PlayerPrefs.GetInt("goldflower") != 0)
                 sophieQuest = true;
+        }
+
+        if (PlayerPrefs.GetInt("inventory") > 1)
+        {
+            bag.SetActive(false);
+        }
+        else
+        {
+            bag.SetActive(true);
         }
     }
 
@@ -313,30 +314,25 @@ public class QuestManager : MonoBehaviour
     //--------------CICLO GIORNO NOTTE-------
     public void RandomTime()
     {
-        // DA CANCELLARE------------------------------------------
-        if(giornonotte == "giorno")
+        int i = Random.Range(0, 2);
+        switch (i)
         {
-            state = "day";
+            case 0:
+                state = "day";
+                break;
+            case 1:
+                state = "night";
+                break;
         }
-        else if(giornonotte == "notte")
-        {
-            state = "night";
-        }
-        else
-        {
-            // FIN QUA ------------------------------------------
-            int i = Random.Range(0, 2);
-            switch (i)
-            {
-                case 0:
-                    state = "day";
-                    break;
-                case 1:
-                    state = "night";
-                    break;
-            }
-        }   // ANCHE QUESTA------------------------------------------
 
+        if (state == "day")
+        {
+            Invoke("Day", 2f);
+        }
+        else if (state == "night")
+        {
+            Invoke("Night", 2f);
+        }
     }
 
     public void Day()
@@ -346,6 +342,7 @@ public class QuestManager : MonoBehaviour
 
         dialogueDay.SetActive(true);
         dialogueNight.SetActive(false);
+        finalDialogue.SetActive(false);
 
         psAnimals = GameObject.FindGameObjectsWithTag("Animal");
         foreach(GameObject animal in psAnimals)
@@ -376,6 +373,7 @@ public class QuestManager : MonoBehaviour
 
         dialogueDay.SetActive(false);
         dialogueNight.SetActive(true);
+        finalDialogue.SetActive(false);
 
         psAnimals = GameObject.FindGameObjectsWithTag("Animal");
         foreach (GameObject animal in psAnimals)
@@ -398,5 +396,14 @@ public class QuestManager : MonoBehaviour
         luce.color = colorNightLight;
 
         closedInsegna.SetActive(true);
+    }
+
+    public void Finale()
+    {
+        NPCday.SetActive(false);
+        NPCnight.SetActive(false);
+        dialogueDay.SetActive(false);
+        dialogueNight.SetActive(false);
+        finalDialogue.SetActive(true);
     }
 }

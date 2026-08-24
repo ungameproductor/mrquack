@@ -15,10 +15,21 @@ public class ShopManager : MonoBehaviour
     [Header("other")]
     private int energies;
     public TextMeshProUGUI energyText;
+
+    public GameObject darkpowerObject;
     // Start is called before the first frame update
     void Start()
     {
         OpenSkinsPanel();
+        if (PlayerPrefs.HasKey("darkpower"))
+        {
+            if (PlayerPrefs.GetInt("darkpower") == 1)
+                darkpowerObject.SetActive(true);
+            else
+                darkpowerObject.SetActive(false);
+        }
+        else
+            darkpowerObject.SetActive(false);
     }
 
     // Update is called once per frame
@@ -31,6 +42,7 @@ public class ShopManager : MonoBehaviour
     {
         energies = PlayerPrefs.GetInt("Energy");
         energyText.text = energies.ToString();
+
     }
     public void OpenSkinsPanel()
     {

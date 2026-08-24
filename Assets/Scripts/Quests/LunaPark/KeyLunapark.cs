@@ -19,7 +19,7 @@ public class KeyLunapark : MonoBehaviour
 
     public void OnTriggerEnter (Collider other)
     {
-        if(other.gameObject.tag == "Player")
+        if(other.gameObject.CompareTag("Player"))
         {
             StartCoroutine(Vanish());
         }

@@ -83,6 +83,12 @@ public class HurtScript : MonoBehaviour
             isHurt = true;
             StartCoroutine(HurtRoutine());
         }
+        if(other.gameObject.CompareTag("ElectricEnemy") && isHurt == false)
+        {
+            ElectricDamage();
+            isHurt = true;
+            StartCoroutine(HurtRoutine());
+        }
         if(other.gameObject.CompareTag("Death") && isHurt == false)
         {
             DamageKill();
@@ -94,6 +100,11 @@ public class HurtScript : MonoBehaviour
     {
         playerInput.HurtSound();
         checkpoint.DamagePlayer();
+    }
+    public void ElectricDamage()
+    {
+        playerInput.HurtSound();
+        checkpoint.DamagePlayer3();
     }
     public void DamageKill()
     {

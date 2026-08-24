@@ -24,7 +24,7 @@ public class Glasses : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag == "Player")
+        if (other.gameObject.CompareTag("Player"))
         {
             infoPanel.SetActive(true);
             StartCoroutine(Dead());

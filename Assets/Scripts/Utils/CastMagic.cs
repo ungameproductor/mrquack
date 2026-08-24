@@ -20,16 +20,21 @@ public class CastMagic : MonoBehaviour
     public GameObject windMagic;
     public GameObject thunderCast;
     public GameObject thunderMagic;
+    public GameObject darkCast;
+    public GameObject darkMagic;
+
+    [Header("Magic2 Effect")]
+    public GameObject fireCast2;
+    public GameObject fireMagic2;
     public GameObject iceCast2;
     public GameObject iceMagic2;
     public GameObject thunderCast2;
     public GameObject thunderMagic2;
     public GameObject windCast2;
     public GameObject windMagic2;
-
-    [Header("Magic2 Effect")]
-    public GameObject fireCast2;
-    public GameObject fireMagic2;
+    public GameObject darkCast2;
+    public GameObject darkMagic2;
+    public GameObject flash;
 
     [Header("Variable")]
     public float timeCast;
@@ -66,6 +71,12 @@ public class CastMagic : MonoBehaviour
                 castEffect2 = thunderCast2;
                 magicEffect2 = thunderMagic2;
                 break;
+            case 4:
+                castEffect = darkCast;
+                magicEffect = darkMagic;
+                castEffect2 = darkCast2;
+                magicEffect2 = darkMagic2;
+                break;
         }
     }
     public void Cast()
@@ -86,5 +97,9 @@ public class CastMagic : MonoBehaviour
     public void Fire2()
     {
         Instantiate(magicEffect2, transform.TransformPoint(Vector3.zero), Quaternion.identity);
+    }
+    public void FlashAttack()
+    {
+        Instantiate(flash, transform.TransformPoint(Vector3.zero), transform.rotation);
     }
 }

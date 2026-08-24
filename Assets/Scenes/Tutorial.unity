@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.25675416, g: 0.68975496, b: 0.81925464, a: 1}
+  m_IndirectSpecularColor: {r: 0.25674862, g: 0.6897535, b: 0.8192464, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -97,7 +97,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 0}
+  m_LightingDataAsset: {fileID: 112000000, guid: f66cc3d158d3ffb4b92480a90d15727e, type: 2}
   m_LightingSettings: {fileID: 0}
 --- !u!196 &4
 NavMeshSettings:
@@ -2426,7 +2426,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 396357031}
-  m_LocalRotation: {x: 0.08827085, y: -0.79819125, z: 0.12074037, w: 0.5835416}
+  m_LocalRotation: {x: 0.08827085, y: -0.79819125, z: 0.12074036, w: 0.5835416}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
@@ -17060,6 +17060,54 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 744025572, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+      propertyPath: darkCast
+      value: 
+      objectReference: {fileID: 100002, guid: 20433de9a8009c1478eab81243f705f9, type: 3}
+    - target: {fileID: 744025572, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+      propertyPath: iceCast2
+      value: 
+      objectReference: {fileID: 2209560884978616618, guid: 638b34c6a7c683641b26de2cdf6e0723, type: 3}
+    - target: {fileID: 744025572, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+      propertyPath: darkCast2
+      value: 
+      objectReference: {fileID: 2209560884978616618, guid: 100ab93056ed1b541aa11bd1d6e1c58f, type: 3}
+    - target: {fileID: 744025572, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+      propertyPath: darkMagic
+      value: 
+      objectReference: {fileID: 7187354922223874393, guid: 3443aa1340addfe47b02c6c3a37ff36d, type: 3}
+    - target: {fileID: 744025572, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+      propertyPath: fireCast2
+      value: 
+      objectReference: {fileID: 2209560884978616618, guid: cb5d5f47da309af4ba4e042c49a92d1d, type: 3}
+    - target: {fileID: 744025572, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+      propertyPath: iceMagic2
+      value: 
+      objectReference: {fileID: 2209560884978616618, guid: a7e71275e4b89b74d933413df5711f6d, type: 3}
+    - target: {fileID: 744025572, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+      propertyPath: windCast2
+      value: 
+      objectReference: {fileID: 2209560884978616618, guid: 2d6fa32e3a444d0428c89187fcc0b34c, type: 3}
+    - target: {fileID: 744025572, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+      propertyPath: darkMagic2
+      value: 
+      objectReference: {fileID: 2209560884978616618, guid: 2df20c901ce7a334fbd38c32fa5b9865, type: 3}
+    - target: {fileID: 744025572, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+      propertyPath: fireMagic2
+      value: 
+      objectReference: {fileID: 2209560884978616618, guid: bec78c697f59b994e9ed3f6aeda3a1c4, type: 3}
+    - target: {fileID: 744025572, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+      propertyPath: windMagic2
+      value: 
+      objectReference: {fileID: 2209560884978616618, guid: ab6e4283eeae61b41917972da7e612ee, type: 3}
+    - target: {fileID: 744025572, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+      propertyPath: thunderCast2
+      value: 
+      objectReference: {fileID: 2209560884978616618, guid: 07dec27924515dd448e19a85ffc2a913, type: 3}
+    - target: {fileID: 744025572, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+      propertyPath: thunderMagic2
+      value: 
+      objectReference: {fileID: 2209560884978616618, guid: e095ee0dc16bad34187a47abee0dac43, type: 3}
     - target: {fileID: 6038523638185793820, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
       propertyPath: m_RootOrder
       value: 2
@@ -17141,6 +17189,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 714212729}
     - target: {fileID: 8016181108870431492, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+      propertyPath: flashSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 73b471eb360742946b7dd860f9cf053b, type: 3}
+    - target: {fileID: 8016181108870431492, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+      propertyPath: glovePower
+      value: 
+      objectReference: {fileID: 7380153783729408916}
+    - target: {fileID: 8016181108870431492, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
       propertyPath: icemanaBar
       value: 
       objectReference: {fileID: 2800000, guid: eb1c60cce14f5a5419949670dd92deac, type: 3}
@@ -17148,6 +17204,10 @@ PrefabInstance:
       propertyPath: staminaBar
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 8016181108870431492, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+      propertyPath: darkmanaBar
+      value: 
+      objectReference: {fileID: 2800000, guid: 8f3a7792c71a3a646b49c5279b66d621, type: 3}
     - target: {fileID: 8016181108870431492, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
       propertyPath: firemanaBar
       value: 
@@ -17173,6 +17233,11 @@ PrefabInstance:
 --- !u!4 &7380153783729408915 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8946003305768238644, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
+  m_PrefabInstance: {fileID: 7380153783729408914}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &7380153783729408916 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 1079502423, guid: 6e7a8a434ceab664fa2677954fee4e7a, type: 3}
   m_PrefabInstance: {fileID: 7380153783729408914}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7919562343757489759

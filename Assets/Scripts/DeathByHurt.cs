@@ -48,11 +48,11 @@ public class DeathByHurt : MonoBehaviour
     }
     void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag == "Player" && PlayerPrefs.GetInt("Life") > 1)
+        if (other.gameObject.CompareTag("Player") && PlayerPrefs.GetInt("Life") > 1)
         {
             StartCoroutine(FadeAndReturn());
         }
-        else if (other.gameObject.tag == "Player")
+        else if (other.gameObject.CompareTag("Player"))
         {
             StartCoroutine(FadeAndGoback());
         }

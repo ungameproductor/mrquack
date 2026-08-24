@@ -6,8 +6,8 @@ public class CountOfEggs : MonoBehaviour
 {
     private TextMesh text;
     public int eggs;
-    // Start is called before the first frame update
-    void Start()
+
+    public void Eggs()
     {
         text = GetComponentInChildren<TextMesh>();
         eggs = PlayerPrefs.GetInt("Eggs");

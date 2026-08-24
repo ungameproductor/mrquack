@@ -9,6 +9,8 @@ public class GameManager : MonoBehaviour
     private GameObject player;
     private PlayerInput playerInput;
     private WaterBoat waterBoat;
+    private CountOfEggs countOfEggs;
+    public GameObject FinalSceneObject;
 
     [Header("Panel")]
     public GameObject pausePanel;
@@ -17,6 +19,7 @@ public class GameManager : MonoBehaviour
     public GameObject helpPanel;
     public GameObject instructionPanel;
     public GameObject eggPanel;
+    public GameObject insegnaEggs;
     public Image fade;
 
     [Header("EggsSetting")]
@@ -28,10 +31,13 @@ public class GameManager : MonoBehaviour
     public int energy;
     public Text energyText;
 
+    private bool isFading;
     public bool pause;
     public Transform returnPosition;
     private Scene scene;
 
+    private QuestManager questManager;
+    private MiniGame miniGame;
     private void Awake()
     {
         scene = SceneManager.GetActiveScene();
@@ -41,10 +47,6 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
-        if (scene.buildIndex == 11)
-            waterBoat = player.GetComponent<WaterBoat>();
-        else
-            playerInput = player.GetComponent<PlayerInput>();
 
         CursorOff();
 
@@ -54,25 +56,74 @@ public class GameManager : MonoBehaviour
         helpPanel.SetActive(false);
         optionPanel.SetActive(false);
 
+        //Scena River
+        if (scene.buildIndex == 11)
+            waterBoat = player.GetComponent<WaterBoat>();
+        else
+            playerInput = player.GetComponent<PlayerInput>();
 
-        //Application.loadedLevel == 2 
+        //Scena Farm
         if (scene.buildIndex == 2)
         {
-            if (PlayerPrefs.GetInt("Eggs") % 10 == 0 && PlayerPrefs.HasKey("Eggs"))
+            if (PlayerPrefs.GetInt("Eggs") >= 100 && PlayerPrefs.GetInt("finalcutscene") != 1)
             {
-                player.transform.position = returnPosition.position;
+                FinalSceneObject.SetActive(true);
+            }
+            else if (FinalSceneObject.gameObject.activeInHierarchy == false)
+            {
+                FinalSceneObject.SetActive(false);
+                questManager = GameObject.FindGameObjectWithTag("QuestManager").GetComponent<QuestManager>();
+                if (questManager.state == "night")
+                {
+                    miniGame = GameObject.FindGameObjectWithTag("MiniGame").GetComponent<MiniGame>();
+                }
+
+                if (PlayerPrefs.GetInt("Eggs") % 10 == 0 && PlayerPrefs.HasKey("Eggs"))
+                {
+                    player.transform.position = returnPosition.position;
+                }
+
+                ControlEggs();
+                countOfEggs = insegnaEggs.GetComponent<CountOfEggs>();
+                countOfEggs.Eggs();
             }
         }
+        isFading = true;
     }
-
     // Update is called once per frame
-    void Update()
+    void LateUpdate()
     {
-        GetInput();
-        ControlEnergy();
-        ControlEggs();
+        if(scene.buildIndex == 2 && questManager.state == "night")
+        {
+            if (miniGame.startGame == false)
+            {
+                    GetInput();
+                    ControlEnergy();
+                    ControlEggs();
+            }
+        }
+        else if (scene.buildIndex == 2 && questManager.state == "day")
+        {
+                GetInput();
+                ControlEnergy();
+                ControlEggs();
+        }
+        else if (scene.buildIndex != 2)
+        {
+            GetInput();
+            ControlEnergy();
+            ControlEggs();
+        }
     }
-
+    private void Update()
+    {
+        if (isFading)
+        {
+            FadeOut();
+            if (fade.color.a == 0)
+                isFading = false;
+        }
+    }
     private void GetInput()
     {
         if (Input.GetKeyDown(KeyCode.P) && pause == false)
@@ -172,33 +223,6 @@ public class GameManager : MonoBehaviour
 
     public void ControlEggs()
     {
-        if (eggs != null)
-        {
-            eggs = GameObject.FindGameObjectsWithTag("Egg");
-            switch (scene.buildIndex)
-            {
-                case 1:
-                    eggText.text = " " + playerInput.egg.ToString() + "/1";
-                    break;
-                case 2:
-                    eggText.text = " " + totalEggs + "/100";
-                    break;
-                default:
-                    if(PlayerPrefs.HasKey("Complete"+ scene.buildIndex.ToString()))
-                    {
-                        eggText.text = " 10/10";
-                    }
-                    else
-                    {
-                        if(scene.buildIndex != 11)
-                            eggText.text = " " + playerInput.egg.ToString() + "/10";
-                        else
-                            eggText.text = " " + waterBoat.egg.ToString() + "/10";
-                    }
-                    break;
-            }
-        }
-
         if (PlayerPrefs.HasKey("Eggs"))
         {
             if (totalEggs < PlayerPrefs.GetInt("Eggs"))
@@ -217,6 +241,32 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetInt("Eggs", totalEggs);
         }
 
+        eggs = GameObject.FindGameObjectsWithTag("Egg");
+        switch (scene.buildIndex)
+        {
+            case 1:
+                eggText.text = " " + playerInput.egg.ToString() + "/1";
+                break;
+            case 2:
+                eggText.text = " " + totalEggs + "/100";
+                break;
+            case 13:
+                eggText.text = " " + playerInput.egg.ToString() + "/0";
+                break;
+            default:
+                if(PlayerPrefs.HasKey("Complete"+ scene.buildIndex.ToString()))
+                {
+                    eggText.text = " 10/10";
+                }
+                else
+                {
+                    if(scene.buildIndex != 11)
+                        eggText.text = " " + playerInput.egg.ToString() + "/10";
+                    else
+                        eggText.text = " " + waterBoat.egg.ToString() + "/10";
+                }
+            break;
+        }
     }
     public void ControlEnergy()
     {

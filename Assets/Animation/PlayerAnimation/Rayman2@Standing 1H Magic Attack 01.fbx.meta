@@ -106,7 +106,7 @@ ModelImporter:
         data: 
         objectReferenceParameter: {fileID: 5267617388183145003, guid: 85309c16f853bbf4dba91ad0eb8a0a1a, type: 3}
         floatParameter: 0
-        intParameter: 50
+        intParameter: 100
         messageOptions: 0
       transformMask: []
       maskType: 3

@@ -1040,22 +1040,49 @@ ParticleSystem:
         m_Curve:
         - serializedVersion: 3
           time: 0
-          value: 0
-          inSlope: 0
-          outSlope: 0
+          value: 0.013513565
+          inSlope: 7.22222
+          outSlope: 7.22222
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.33333334
+          inWeight: 0
+          outWeight: 0.14754099
+        - serializedVersion: 3
+          time: 0.07273306
+          value: 1
+          inSlope: 0.07947772
+          outSlope: 0.07947772
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 1
           outWeight: 0.33333334
         - serializedVersion: 3
-          time: 0.05416871
+          time: 0.4945946
           value: 1
-          inSlope: 1
-          outSlope: 1
+          inSlope: -0.099999495
+          outSlope: -0.099999495
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.33333334
+          inWeight: 0.32033056
           outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.9048331
+          value: 0.9736847
+          inSlope: 0.005880728
+          outSlope: 0.005880728
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.3274277
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: -5.789471
+          outSlope: -5.789471
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.101604305
+          outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
@@ -6048,22 +6075,49 @@ ParticleSystem:
         m_Curve:
         - serializedVersion: 3
           time: 0
-          value: 0
-          inSlope: 0
-          outSlope: 0
+          value: 0.013513565
+          inSlope: 7.22222
+          outSlope: 7.22222
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.33333334
+          inWeight: 0
+          outWeight: 0.14754099
+        - serializedVersion: 3
+          time: 0.07273306
+          value: 1
+          inSlope: 0.07947772
+          outSlope: 0.07947772
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 1
           outWeight: 0.33333334
         - serializedVersion: 3
-          time: 0.05416871
+          time: 0.4945946
           value: 1
-          inSlope: 1
-          outSlope: 1
+          inSlope: -0.099999495
+          outSlope: -0.099999495
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.33333334
+          inWeight: 0.32033056
           outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.9048331
+          value: 0.9736847
+          inSlope: 0.005880728
+          outSlope: 0.005880728
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.3274277
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: -5.789471
+          outSlope: -5.789471
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.101604305
+          outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
@@ -10116,6 +10170,10 @@ PrefabInstance:
     - target: {fileID: 5867506348505823712, guid: 9d0f10d86b8925b45a00f32beff79901, type: 3}
       propertyPath: InitialModule.startLifetime.scalar
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5867506348505823712, guid: 9d0f10d86b8925b45a00f32beff79901, type: 3}
+      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.data[0].value
+      value: 0.52307785
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9d0f10d86b8925b45a00f32beff79901, type: 3}

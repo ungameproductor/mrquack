@@ -28,7 +28,7 @@ public class Statue : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.gameObject.tag == "Player" && interact == false )
+        if(other.gameObject.CompareTag("Player") && interact == false )
         {
             interact = true;
             StartCoroutine(PickUp());

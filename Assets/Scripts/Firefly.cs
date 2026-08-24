@@ -53,7 +53,7 @@ public class Firefly : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-        if(other.gameObject.tag == "Player")
+        if(other.gameObject.CompareTag("Player"))
         {
             interact = true;
             anim.SetBool("interact", true);

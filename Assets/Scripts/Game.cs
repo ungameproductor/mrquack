@@ -50,16 +50,6 @@ public class Game : MonoBehaviour
         commandsPanel.SetActive(false);
         helpPanel.SetActive(false);
         optionPanel.SetActive(false);
-
-        //test iniziale
-        //PlayerPrefs.SetInt("Energy", 0);
-        //PlayerPrefs.SetInt("inventory", 1);
-        //PlayerPrefs.SetInt("glasses", 0);
-        //PlayerPrefs.SetInt("goldflower", 0);
-        //PlayerPrefs.SetInt("statue", 0);
-        //PlayerPrefs.SetInt("chest", 0);
-        //PlayerPrefs.SetInt("Power", 0);
-        //PlayerPrefs.SetInt("Skin", 0);
     }
 
     // Update is called once per frame

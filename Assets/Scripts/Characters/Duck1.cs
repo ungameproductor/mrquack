@@ -16,7 +16,7 @@ public class Duck1 : MonoBehaviour
     [Header("Panel")]
     public GameObject Duck1Flowchart, Duck1FlowchartNight;
     public GameObject interactPanel;
-    public Flowchart billyFlow,billyFlow2;
+    public Flowchart billyFlow,billyFlow2, billyFlow3;
     public GameObject gamePanel;
     public GameObject playerPanel;
 
@@ -122,7 +122,7 @@ public class Duck1 : MonoBehaviour
             Duck1FlowchartNight.SetActive(true);
             mainCam.GetComponent<Animator>().SetBool("cam6", true);
         }
-        playerInput.enabled= false;
+        playerInput.enabled = false;
         FreezePosition();
 
     }
@@ -139,9 +139,14 @@ public class Duck1 : MonoBehaviour
         mainCam.GetComponent<Animator>().SetBool("cam1", false);
         mainCam.GetComponent<Animator>().SetBool("cam6", false);
         mainCam.GetComponent<Animator>().SetBool("game", false);
-
+        if(questManager.state == "night")
+        {
+            GameObject minigame = GameObject.FindGameObjectWithTag("MiniGame");
+            minigame.GetComponent<MiniGame>().enabled = false;
+        }
         billyFlow.SetBooleanVariable("talking", false);
         billyFlow2.SetBooleanVariable("talking", false);
+        billyFlow3.SetBooleanVariable("talking", false);
     }
 
     public void FreezePosition()

@@ -257,7 +257,7 @@ GameObject:
   - component: {fileID: 4159188650721556889}
   m_Layer: 0
   m_Name: Beachball2
-  m_TagString: Untagged
+  m_TagString: Distruttibile
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

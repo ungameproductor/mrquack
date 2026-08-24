@@ -41,6 +41,10 @@ public class Glove : MonoBehaviour
                 skinned.material.SetColor("_Color", Color.yellow);
                 grad.SetKeys(new GradientColorKey[] { new GradientColorKey(Color.yellow, 0.0f), new GradientColorKey(Color.black, 0.5f), new GradientColorKey(Color.yellow, 1.0f) }, new GradientAlphaKey[] { new GradientAlphaKey(1.0f, 0.0f), new GradientAlphaKey(0.0f, 1.0f) });
                 break;
+            case 4:
+                skinned.material.SetColor("_Color", Color.magenta);
+                grad.SetKeys(new GradientColorKey[] { new GradientColorKey(Color.magenta, 0.0f), new GradientColorKey(Color.blue, 0.5f), new GradientColorKey(Color.magenta, 1.0f) }, new GradientAlphaKey[] { new GradientAlphaKey(1.0f, 0.0f), new GradientAlphaKey(0.0f, 1.0f) });
+                break;
         }
         col.color = grad;
     }

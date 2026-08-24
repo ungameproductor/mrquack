@@ -17,7 +17,7 @@ public class DuckFemale : MonoBehaviour
     [Header("Panel")]
     public GameObject DuckFemaleFlowchart, DuckFemaleFlowchartNight;
     public GameObject interactPanel;
-    public Flowchart melanieFlow;
+    public Flowchart melanieFlow, melanieFlow2, melanieFlow3;
 
     [Header("Other")]
     public string state;
@@ -134,6 +134,10 @@ public class DuckFemale : MonoBehaviour
             state = "circlewalk";
         else
             state = "idle";
+
+        melanieFlow.SetBooleanVariable("talking", false);
+        melanieFlow2.SetBooleanVariable("talking", false);
+        melanieFlow3.SetBooleanVariable("talking", false);
     }
     public void FreezePosition()
     {

@@ -11,12 +11,13 @@ GameObject:
   - component: {fileID: 4201335467154764}
   - component: {fileID: 33896003818265702}
   - component: {fileID: 23149251165638510}
+  - component: {fileID: 8191151027008720100}
   m_Layer: 0
   m_Name: skeleton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4294967295
   m_IsActive: 1
 --- !u!4 &4201335467154764
 Transform:
@@ -25,7 +26,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1063910318025548}
-  m_LocalRotation: {x: -0.5633199, y: 0.4273999, z: 0.4273998, w: 0.56332004}
+  m_LocalRotation: {x: -0.56332123, y: 0.42739818, z: 0.42739818, w: 0.56332123}
   m_LocalPosition: {x: -2.5045588, y: 0.71904886, z: -1.7025081}
   m_LocalScale: {x: 12, y: 12, z: 12}
   m_Children: []
@@ -81,3 +82,17 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &8191151027008720100
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1063910318025548}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: 01e62327c0e72c94f9c1e8a1fc6d68b3, type: 3}
