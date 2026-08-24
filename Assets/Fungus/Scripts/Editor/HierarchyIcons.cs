@@ -25,15 +25,24 @@ namespace Fungus
         // the fungus mushroom icon
         static Texture2D TextureIcon { get { return Fungus.EditorUtils.FungusEditorResources.FungusMushroom; } }
 
+#if UNITY_6000_4_OR_NEWER
+        //sorted list of the GO entity IDs that have flowcharts on them
+        static List<EntityId> flowchartIDs = new List<EntityId>();
+#else
         //sorted list of the GO instance IDs that have flowcharts on them
         static List<int> flowchartIDs = new List<int>();
+#endif
 
         static bool initalHierarchyCheckFlag = true;
 
         static HierarchyIcons()
         {
             initalHierarchyCheckFlag = true;
+#if UNITY_6000_4_OR_NEWER
+            EditorApplication.hierarchyWindowItemByEntityIdOnGUI += HierarchyIconCallback;
+#else
             EditorApplication.hierarchyWindowItemOnGUI += HierarchyIconCallback;
+#endif
 #if UNITY_2018_1_OR_NEWER
             EditorApplication.hierarchyChanged += HierarchyChanged;
 #else
@@ -49,12 +58,44 @@ namespace Fungus
             if (EditorUtils.FungusEditorPreferences.hideMushroomInHierarchy)
                 return;
 
+#if UNITY_6000_4_OR_NEWER
+            var flowcharts = Object.FindObjectsByType<Flowchart>(FindObjectsSortMode.None);
+            flowchartIDs = flowcharts.Select(x => x.gameObject.GetEntityId()).Distinct().ToList();
+#else
             var flowcharts = GameObject.FindObjectsOfType<Flowchart>();
-
             flowchartIDs = flowcharts.Select(x => x.gameObject.GetInstanceID()).Distinct().ToList();
+#endif
             flowchartIDs.Sort();
         }
 
+#if UNITY_6000_4_OR_NEWER
+        //Draw icon if the entity id is in our cached list
+        static void HierarchyIconCallback(EntityId entityId, Rect selectionRect)
+        {
+            if(initalHierarchyCheckFlag)
+            {
+                HierarchyChanged();
+                initalHierarchyCheckFlag = false;
+            }
+
+            if (EditorUtils.FungusEditorPreferences.hideMushroomInHierarchy)
+                return;
+
+            // place the icon to the left of the element
+            Rect r = new Rect(selectionRect);
+#if UNITY_2019_1_OR_NEWER
+            r.x -= 28;  //this would make sense as singleLineHeight *2 but it isn't as that includes padding
+#else
+            r.x = 0;
+#endif
+            r.width = r.height;
+
+            //binary search as it is much faster to cache and int bin search than GetComponent
+            //  should be less GC too
+            if (flowchartIDs.BinarySearch(entityId) >= 0)
+                GUI.Label(r, TextureIcon);
+        }
+#else
         //Draw icon if the isntance id is in our cached list
         static void HierarchyIconCallback(int instanceID, Rect selectionRect)
         {
@@ -83,5 +124,6 @@ namespace Fungus
             if (flowchartIDs.BinarySearch(instanceID) >= 0)
                 GUI.Label(r, TextureIcon);
         }
+#endif
     }
 }
